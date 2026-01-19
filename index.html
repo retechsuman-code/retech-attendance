@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retech Multi Solution - Attendance Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f2f4f7; margin:0; padding:20px; }
+    .container { max-width: 900px; margin: auto; }
+    .card { background:#fff; border-radius:10px; padding:20px; box-shadow:0 10px 20px rgba(0,0,0,.1); margin-bottom:20px; }
+    h2 { margin-top:0; }
+    input, button { padding:10px; width:100%; margin-top:10px; border-radius:6px; border:1px solid #ccc; }
+    button { background:#28a745; color:white; border:none; cursor:pointer; }
+    button:hover { background:#218838; }
+    .hidden { display:none; }
+    .stats { display:flex; gap:10px; }
+    .stat { flex:1; padding:10px; border-radius:6px; background:#e9ecef; text-align:center; }
+    video { width:100%; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="loginCard">
+      <h2>Retech Multi Solution - Admin Login</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <p style="font-size:12px;color:#555;">Demo ID: admin | Password: 1234</p>
+    </div>
+
+    <div class="card hidden" id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="stat">Total Employees<br><b>25</b></div>
+        <div class="stat">Present Today<br><b id="present">0</b></div>
+        <div class="stat">Absent Today<br><b id="absent">25</b></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="faceRegister">
+      <h2>Face Registration / Attendance (Preview)</h2>
+      <video id="video" autoplay></video>
+      <button onclick="capture()">Capture Selfie</button>
+      <canvas id="canvas" class="hidden"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.getElementById('faceRegister').classList.remove('hidden');
+      startCamera();
+    }
+
+    function startCamera() {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          document.getElementById('video').srcObject = stream;
+        })
+        .catch(err => alert('Camera access denied'));
+    }
+
+    function capture() {
+      const video = document.getElementById('video');
+      const canvas = document.getElementById('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0);
+      document.getElementById('present').innerText = 1;
+      document.getElementById('absent').innerText = 24;
+      alert('Selfie captured & marked present (Demo)');
+    }
+  </script>
+</body>
+</html>
